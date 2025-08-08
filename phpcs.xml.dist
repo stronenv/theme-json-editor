@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<ruleset name="Theme JSON Editor">
+	<description>PHPCS rules for the Theme JSON Editor plugin.</description>
+
+	<!-- Scan everything in the plugin, but skip third-party assets. -->
+	<file>./</file>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/assets/*</exclude-pattern>
+	<exclude-pattern>*/languages/*</exclude-pattern>
+
+	<!-- WordPress Standards -->
+	<rule ref="WordPress-Core" />
+	<rule ref="WordPress-Extra" />
+	<rule ref="WordPress-Docs" />
+
+	<!-- Show sniff codes for easier fixing -->
+	<arg value="ps"/>
+
+	<!-- Customizations for WordPress standards -->
+	<rule ref="Generic.Files.LineLength">
+		<properties>
+			<property name="lineLimit" value="100"/>
+			<property name="absoluteLineLimit" value="120"/>
+			<property name="ignoreComments" value="true"/>
+		</properties>
+	</rule>
+
+	<!-- Exclude class filename rule for main plugin file -->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>theme-json-editor.php</exclude-pattern>
+	</rule>
+</ruleset>

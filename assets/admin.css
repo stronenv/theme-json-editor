@@ -1,0 +1,51 @@
+/* Wrapper */
+.tje-wrap { max-width: 1200px; }
+
+/* Top bar */
+.tje-topbar { display: flex; gap: 16px; align-items: center; margin: 12px 0; }
+.tje-col { display: flex; gap: 8px; align-items: center; }
+.tje-select { min-width: 260px; }
+.tje-status { margin-left: auto; gap: 8px; }
+
+/* Chips */
+.tje-chip {
+	background: #f0f0f1;
+	padding: 2px 8px;
+	border-radius: 12px;
+	font-size: 12px;
+}
+.tje-chip.tje-bad { background: #fce8e6; color: #8a1f11; }
+
+/* Toolbar */
+.tje-toolbar { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; }
+.tje-warning { margin-left: 12px; opacity: 0; transition: opacity .2s; color: #8a1f11; }
+.tje-warning.is-visible { opacity: 1; }
+
+/* Layout: editor + sidebar */
+.tje-body { display: grid; grid-template-columns: 1fr 300px; gap: 12px; }
+.tje-editor .CodeMirror {
+	height: 70vh;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+/* Sidebar */
+.tje-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	max-height: 70vh;        /* matches editor */
+	overflow: auto;          /* scroll instead of overflow */
+}
+.tje-panel { background: #fff; border: 1px solid #c3c4c7; padding: 8px; }
+.tje-panel-title { font-weight: 600; margin-bottom: 6px; }
+
+/* Snippets */
+.tje-snippet-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.tje-snippet {
+	width: 100%;
+	text-align: left;
+	white-space: normal;     /* allow wrapping */
+	overflow-wrap: anywhere; /* break long tokens if needed */
+	line-height: 1.25;
+}
